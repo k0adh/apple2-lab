@@ -42,7 +42,8 @@ for final in [False,True]:
         elif op=='.zero':raw.extend(bytes(int(arg)))
         elif op=='.table':
             for j in range(168):
-                row=0x2000+(j&7)*1024+(j//8%8)*128+j//64*40
+                y=max(0,j-8)
+                row=0x2000+(y&7)*1024+(y//8%8)*128+y//64*40
                 x=j*18//10+3
                 raw.append(dict(lo=row%256,hi=row//256,col=x//7,shift=x%7*18)[arg])
         elif op=='.shape':

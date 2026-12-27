@@ -136,3 +136,15 @@ m[0xc061]=128
 until('tick',pots=(12,201))
 assert val('input')==5 and val('input',1)==2
 print('Menu, motion, restart, game over, title and paddles OK')
+# Hardware mixed mode hides the bottom 32 HGR lines. Check each ship separately.
+for pilot in (0,1):
+    boot()
+    for obj in range(8):
+        if obj!=pilot:m[L['ypos']+obj]=0
+    call(a,L['draw'])
+    lit=[]
+    for y in range(192):
+        base=8192+(y//64)*40+(y%8)*1024+(y//8%8)*128
+        if any(m[base:base+40]):lit.append(y)
+    assert len(lit)==9 and max(lit)<160,lit
+print('Both pilots fit the 160 visible scanlines')

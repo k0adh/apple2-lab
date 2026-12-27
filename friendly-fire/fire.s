@@ -73,7 +73,7 @@ hud:
  bit $c057
  bit $c050
  ; stars and sector separators
- ldx #158
+ ldx #167
 sky:
  jsr address
  txa
